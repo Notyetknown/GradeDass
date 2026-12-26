@@ -1,0 +1,20 @@
+{
+  "name": "GradeDass - Chandigarh University SGPA and CGPA Calculator",
+  "short_name": "GradeDass",
+  "description": "Calculate Chandigarh University SGPA and CGPA using the official 10-point credit-based grading system.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f21b24",
+  "categories": ["education", "utilities"],
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/gradedass.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

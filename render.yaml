@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: gradedass
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /sgpa
+        destination: /index.html
+      - type: rewrite
+        source: /cgpa
+        destination: /index.html
+      - type: rewrite
+        source: /guide
+        destination: /index.html

@@ -49,6 +49,7 @@ const CREDIT_OPTIONS = Array.from({ length: 40 }, (_, index) => {
 });
 
 const STORAGE_KEY = 'cu_grade_calc_v3';
+const SITE_URL = 'https://gradedass-x8oa.onrender.com';
 const MAX_IMAGE_IMPORT_SIZE = 15 * 1024 * 1024;
 const MAX_CGPA_IMAGES = 10;
 const ROMAN_SEMESTERS = {
@@ -876,24 +877,32 @@ export default function App() {
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', 'GradeDass');
     setMeta('property', 'og:locale', 'en_IN');
+    setMeta('property', 'og:image', `${SITE_URL}/gradedass-social.svg`);
+    setMeta('property', 'og:image:secure_url', `${SITE_URL}/gradedass-social.svg`);
+    setMeta('property', 'og:image:type', 'image/svg+xml');
+    setMeta('property', 'og:image:width', '1200');
+    setMeta('property', 'og:image:height', '630');
     setMeta('name', 'twitter:title', seo.title);
     setMeta('name', 'twitter:description', seo.description);
     setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:image', `${SITE_URL}/gradedass-social.svg`);
+    setMeta('name', 'twitter:site', '@GradeDass');
+    setMeta('name', 'twitter:creator', '@GradeDass');
 
-    const canonicalPath = `/${currentPage}`;
-    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const canonicalUrl =
+      currentPage === 'sgpa'
+        ? `${SITE_URL}/sgpa`
+        : currentPage === 'cgpa'
+          ? `${SITE_URL}/cgpa`
+          : `${SITE_URL}/guide`;
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    if (!isLocalHost) {
-      canonical.setAttribute('href', `${window.location.origin}${canonicalPath}`);
-      setMeta('property', 'og:url', `${window.location.origin}${canonicalPath}`);
-    } else {
-      canonical.remove();
-    }
+    canonical.setAttribute('href', canonicalUrl);
+    setMeta('property', 'og:url', canonicalUrl);
 
     let ldJson = document.getElementById('gradedass-structured-data');
     if (!ldJson) {
@@ -907,12 +916,28 @@ export default function App() {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: seo.name,
+      url: canonicalUrl,
+      image: `${SITE_URL}/gradedass-social.svg`,
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'Any',
       browserRequirements: 'Requires JavaScript',
       description: seo.description,
       isAccessibleForFree: true,
       inLanguage: 'en-IN',
+      publisher: {
+        '@type': 'Organization',
+        name: 'GradeDass',
+        url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/gradedass.svg`,
+        },
+      },
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'GradeDass',
+        url: SITE_URL,
+      },
       about: {
         '@type': 'EducationalOrganization',
         name: 'Chandigarh University',
@@ -961,7 +986,49 @@ export default function App() {
       ],
     };
 
-    ldJson.textContent = JSON.stringify([appSchema, faqSchema]);
+    const websiteSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'GradeDass',
+      alternateName: [
+        'GradeDass Chandigarh University Calculator',
+        'GradeDass SGPA Calculator',
+        'GradeDass CGPA Calculator',
+      ],
+      url: SITE_URL,
+      inLanguage: 'en-IN',
+      publisher: {
+        '@type': 'Organization',
+        name: 'GradeDass',
+        url: SITE_URL,
+      },
+    };
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'GradeDass',
+          item: `${SITE_URL}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: seo.name,
+          item: canonicalUrl,
+        },
+      ],
+    };
+
+    ldJson.textContent = JSON.stringify([
+      websiteSchema,
+      appSchema,
+      breadcrumbSchema,
+      faqSchema,
+    ]);
   }, [currentPage]);
 
   const navigateTo = (page) => {
