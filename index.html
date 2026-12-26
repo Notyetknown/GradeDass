@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent-color="red" data-gray-color="gray">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/gradedass.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="application-name" content="GradeDass" />
+    <meta name="theme-color" content="#f21b24" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="keywords"
+      content="Chandigarh University, CU SGPA calculator, CU CGPA calculator, Chandigarh University SGPA, Chandigarh University CGPA, SGPA calculator, CGPA calculator, 10 point CBCS, CU grade calculator, CUIMS result calculator"
+    />
+    <meta name="description" content="Calculate your Chandigarh University SGPA or CGPA with GradeDass. Use the official 10-point CBCS grading scale, CU grade points, semester credits, and CUIMS results." />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="GradeDass" />
+    <meta property="og:title" content="Chandigarh University SGPA &amp; CGPA Calculator | GradeDass" />
+    <meta property="og:description" content="Calculate Chandigarh University SGPA and CGPA online using the official 10-point grading system." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chandigarh University SGPA &amp; CGPA Calculator | GradeDass" />
+    <meta name="twitter:description" content="Calculate Chandigarh University SGPA and CGPA using credits and official CU grade points." />
+    <title>Chandigarh University SGPA &amp; CGPA Calculator | GradeDass</title>
+    <script>
+      (() => {
+        let preference = 'light';
+        try {
+          const savedPreference = localStorage.getItem('gradedass-theme-preference');
+          if (['light', 'dark'].includes(savedPreference)) {
+            preference = savedPreference;
+          } else {
+            const savedData = JSON.parse(localStorage.getItem('cu_grade_calc_v3') || 'null');
+            if (typeof savedData?.isDark === 'boolean') {
+              preference = savedData.isDark ? 'dark' : 'light';
+            }
+          }
+        } catch {
+          preference = 'light';
+        }
+        const isDark = preference === 'dark';
+        const root = document.documentElement;
+        root.dataset.theme = isDark ? 'dark' : 'light';
+        root.dataset.accentColor = 'red';
+        root.dataset.grayColor = isDark ? 'slate' : 'gray';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

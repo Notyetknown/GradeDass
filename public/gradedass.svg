@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">GradeDass</title>
+  <rect width="64" height="64" rx="15" fill="#09090b"/>
+  <path d="M10 47 22 17l12 30M15 35h14" fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M39 28h14M39 37h14" fill="none" stroke="#ed174f" stroke-linecap="round" stroke-width="4"/>
+</svg>
